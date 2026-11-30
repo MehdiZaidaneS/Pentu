@@ -1,0 +1,18 @@
+.socialMedia-container {
+    padding: 10px;
+    gap: 5px;
+    position: absolute;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.socialMedia-container a{
+    color: white;
+}
+
+.social-icon{
+    cursor: pointer;
+}
