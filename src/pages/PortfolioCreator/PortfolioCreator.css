@@ -22,3 +22,27 @@
     margin-top: 0;
     
 }
+
+
+.scroll-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    font-size: 13px;
+    margin-bottom: 25px;
+
+    color: rgb(196, 196, 196);
+    animation: floating 5s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}

@@ -2,16 +2,15 @@
 import React, { useState } from 'react'
 import "./PortfolioCreator.css"
 import Skip from '../Skip/Skip'
+import AboutMe from '../AboutMe/AboutMe'
+import Projects from '../Projects/Projects'
+import Skills from '../Skills/Skills'
+import Education from '../Education/Education'
+import WorkExperience from '../WorkExperience/WorkExperience'
+import { FaAnglesDown } from "react-icons/fa6";
 
-function PortfolioCreator() {
+function PortfolioCreator({ portfolioButtons, setPortfolioButtons }) {
 
-  const [portfolioButtons, setPortfolioButtons] = useState([
-    { name: "About Me", included: false },
-    { name: "Projects", included: false },
-    { name: "Skills", included: false},
-    { name: "Education", included: false },
-    { name: "Work Experience", included: false }
-  ])
 
   const handleClick = (name) => {
     setPortfolioButtons(prev =>
@@ -32,7 +31,7 @@ function PortfolioCreator() {
           <button
             className='action-button'
             style={{
-              backgroundColor: button.included   ? "white" : ""
+              backgroundColor: button.included ? "white" : ""
             }}
             key={button.name}
             onClick={() => handleClick(button.name)}
@@ -42,7 +41,14 @@ function PortfolioCreator() {
         ))}
       </div>
 
-      <Skip />
+      <Skip portfolioButtons={portfolioButtons} setPortfolioButtons={setPortfolioButtons} />
+
+      <div className='scroll-button'>
+        <span>Scroll Down</span>
+        <FaAnglesDown size={16} style={{justifyContent: "center", margin:"0 auto" }} />
+      </div>
+
+
     </div>
   )
 }

@@ -5,3 +5,8 @@
     color: gray;
 }
 
+.skip-container p:hover{
+    cursor: pointer;
+    text-decoration: underline;
+}
+
