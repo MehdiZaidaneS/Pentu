@@ -10,7 +10,7 @@ import WorkExperience from '../WorkExperience/WorkExperience'
 import { FaAnglesDown } from "react-icons/fa6";
 
 function PortfolioCreator({ portfolioButtons, setPortfolioButtons }) {
-
+  const hasSelectedSection = portfolioButtons.some((button) => button.included)
 
   const handleClick = (name) => {
     setPortfolioButtons(prev =>
@@ -43,11 +43,19 @@ function PortfolioCreator({ portfolioButtons, setPortfolioButtons }) {
 
       <Skip portfolioButtons={portfolioButtons} setPortfolioButtons={setPortfolioButtons} />
 
-      <div className='scroll-button'>
-        <span>Scroll Down</span>
-        <FaAnglesDown size={16} style={{justifyContent: "center", margin:"0 auto" }} />
-      </div>
-
+      {hasSelectedSection && (
+        <button
+          className='scroll-button'
+          type='button'
+          onClick={() => document.getElementById('portfolio-sections')?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          })}
+        >
+          <span>Scroll Down</span>
+          <FaAnglesDown size={16} style={{justifyContent: "center", margin:"0 auto" }} />
+        </button>
+      )}
 
     </div>
   )
